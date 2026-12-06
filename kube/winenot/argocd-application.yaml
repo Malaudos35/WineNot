@@ -1,3 +1,4 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -11,7 +12,7 @@ spec:
     path: kube/winenot
     helm:
       valueFiles:
-      - values.yaml
+        - values.yaml
       values: |
         ingress:
           enabled: true
@@ -43,7 +44,7 @@ spec:
       prune: true
       selfHeal: true
     syncOptions:
-    - CreateNamespace=true
+      - CreateNamespace=true
 
 # Notes:
 # - Replace `repoURL` with your Git repository URL where this chart lives.

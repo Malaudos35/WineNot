@@ -1,8 +1,7 @@
 ---
-
 ntp-server:
-- 0.fr.pool.ntp.org
-- 1.fr.pool.ntp.org
+  - 0.fr.pool.ntp.org
+  - 1.fr.pool.ntp.org
 
 # ssh_port: 7022
 
