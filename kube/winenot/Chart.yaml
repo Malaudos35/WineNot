@@ -1,3 +1,4 @@
+---
 apiVersion: v2
 name: winenot
 description: Helm chart for WineNot stack (backend, db, frontend)

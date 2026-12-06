@@ -1,11 +1,12 @@
+---
 openapi: 3.0.3
 info:
   title: Wine Cellar Management API
   description: API pour gérer les utilisateurs, les permissions, les caves à vin et les bouteilles.
   version: 1.0.0
 servers:
-- url: http://localhost:5000/api
-  description: Serveur de développement local
+  - url: http://localhost:5000/api
+    description: Serveur de développement local
 
 # Définition des modèles de données (schemas)
 components:
@@ -170,7 +171,7 @@ paths:
   /tokens:
     post:
       tags:
-      - Tokens
+        - Tokens
       summary: Génère un nouveau token d'accès
       description: Crée un token JWT pour un utilisateur authentifié.
       requestBody:
@@ -205,11 +206,11 @@ paths:
   /tokens/refresh:
     post:
       tags:
-      - Tokens
+        - Tokens
       summary: Rafraîchit un token expiré
       description: Génère un nouveau token à partir d'un token de rafraîchissement valide.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -238,7 +239,7 @@ paths:
   /users:
     post:
       tags:
-      - Users
+        - Users
       summary: Crée un nouvel utilisateur
       description: Enregistre un nouvel utilisateur dans le système.
       requestBody:
@@ -275,11 +276,11 @@ paths:
 
     get:
       tags:
-      - Users
+        - Users
       summary: Liste tous les utilisateurs
       description: Récupère la liste de tous les utilisateurs (réservé aux admins).
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       responses:
         200:
           description: Liste des utilisateurs
@@ -299,19 +300,19 @@ paths:
   /users/{user_id}:
     get:
       tags:
-      - Users
+        - Users
       summary: Récupère un utilisateur
       description: Récupère les détails d'un utilisateur spécifique.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: user_id
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: id
-        example: 12345
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: id
+          example: 12345
       responses:
         200:
           description: Détails de l'utilisateur
@@ -328,19 +329,19 @@ paths:
 
     put:
       tags:
-      - Users
+        - Users
       summary: Met à jour un utilisateur
       description: Met à jour les informations d'un utilisateur.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: user_id
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: id
-        example: 12345
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: id
+          example: 12345
       requestBody:
         required: true
         content:
@@ -375,19 +376,19 @@ paths:
 
     delete:
       tags:
-      - Users
+        - Users
       summary: Supprime un utilisateur
       description: Supprime un utilisateur du système.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: user_id
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: id
-        example: 12345
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: id
+          example: 12345
       responses:
         204:
           description: Utilisateur supprimé avec succès
@@ -402,11 +403,11 @@ paths:
   /permissions:
     get:
       tags:
-      - Permissions
+        - Permissions
       summary: Liste toutes les permissions
       description: Récupère la liste de toutes les permissions disponibles.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       responses:
         200:
           description: Liste des permissions
@@ -425,11 +426,11 @@ paths:
 
     post:
       tags:
-      - Permissions
+        - Permissions
       summary: Crée une nouvelle permission
       description: Ajoute une nouvelle permission au système.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -460,19 +461,19 @@ paths:
   /permissions/{permission_id}:
     delete:
       tags:
-      - Permissions
+        - Permissions
       summary: Supprime une permission
       description: Supprime une permission du système.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: permission_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: permission_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       responses:
         204:
           description: Permission supprimée avec succès
@@ -487,11 +488,11 @@ paths:
   /cellars:
     post:
       tags:
-      - Wine Cellars
+        - Wine Cellars
       summary: Crée une nouvelle cave à vin
       description: Ajoute une nouvelle cave à vin pour un utilisateur.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -524,11 +525,11 @@ paths:
 
     get:
       tags:
-      - Wine Cellars
+        - Wine Cellars
       summary: Liste toutes les caves à vin
       description: Récupère la liste des caves à vin de l'utilisateur connecté.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       responses:
         200:
           description: Liste des caves à vin
@@ -548,19 +549,19 @@ paths:
   /cellars/{cellar_id}:
     get:
       tags:
-      - Wine Cellars
+        - Wine Cellars
       summary: Récupère une cave à vin
       description: Récupère les détails d'une cave à vin spécifique.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: cellar_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: cellar_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       responses:
         200:
           description: Détails de la cave à vin
@@ -577,19 +578,19 @@ paths:
 
     put:
       tags:
-      - Wine Cellars
+        - Wine Cellars
       summary: Met à jour une cave à vin
       description: Met à jour les informations d'une cave à vin.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: cellar_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: cellar_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       requestBody:
         required: true
         content:
@@ -622,19 +623,19 @@ paths:
 
     delete:
       tags:
-      - Wine Cellars
+        - Wine Cellars
       summary: Supprime une cave à vin
       description: Supprime une cave à vin du système.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: cellar_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: cellar_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       responses:
         204:
           description: Cave à vin supprimée avec succès
@@ -649,19 +650,19 @@ paths:
   /cellars/{cellar_id}/bottles:
     post:
       tags:
-      - Wine Bottles
+        - Wine Bottles
       summary: Ajoute une bouteille à une cave
       description: Ajoute une nouvelle bouteille de vin à une cave spécifique.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: cellar_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: cellar_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       requestBody:
         required: true
         content:
@@ -714,19 +715,19 @@ paths:
 
     get:
       tags:
-      - Wine Bottles
+        - Wine Bottles
       summary: Liste les bouteilles d'une cave
       description: Récupère la liste des bouteilles dans une cave spécifique.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: cellar_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: cellar_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       responses:
         200:
           description: Liste des bouteilles
@@ -746,19 +747,19 @@ paths:
   /bottles/{bottle_id}:
     get:
       tags:
-      - Wine Bottles
+        - Wine Bottles
       summary: Récupère une bouteille
       description: Récupère les détails d'une bouteille spécifique.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: bottle_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: bottle_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       responses:
         200:
           description: Détails de la bouteille
@@ -775,19 +776,19 @@ paths:
 
     put:
       tags:
-      - Wine Bottles
+        - Wine Bottles
       summary: Met à jour une bouteille
       description: Met à jour les informations d'une bouteille.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: bottle_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: bottle_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       requestBody:
         required: true
         content:
@@ -840,19 +841,19 @@ paths:
 
     delete:
       tags:
-      - Wine Bottles
+        - Wine Bottles
       summary: Supprime une bouteille
       description: Supprime une bouteille de la cave.
       security:
-      - bearerAuth: []
+        - bearerAuth: []
       parameters:
-      - name: bottle_id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-        example: "550e8400-e29b-41d4-a716-446655440000"
+        - name: bottle_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
       responses:
         204:
           description: Bouteille supprimée avec succès
