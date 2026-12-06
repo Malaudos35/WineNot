@@ -1,3 +1,4 @@
+---
 services:
   db:
     container_name: db
@@ -45,7 +46,8 @@ services:
       - API_PATH_ROOT=${API_PATH_ROOT}
     volumes:
       # - ./backend/code:/app:ro
-        - ./backend/code:/app
+      - ./backend/code:/app
+      - ./backend/tests:/app/tests
     networks:
       - frontend
       - backend

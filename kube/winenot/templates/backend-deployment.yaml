@@ -1,3 +1,4 @@
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -60,7 +61,9 @@ spec:
             - name: API_PATH_ROOT
               value: {{ .Values.backend.env.apiPathRoot | quote }}
             - name: DATABASE_URL
-              value: {{ printf "mysql+pymysql://%s:%s@%s-db:3306/%s" .Values.mysql.auth.user .Values.mysql.auth.password (include "winenot.fullname" .) .Values.mysql.auth.database | quote }}
+              value: mysql+pymysql://$(MYSQL_USER):$(MYSQL_PASSWORD)@{{ include "winenot.fullname" . }}-db:3306/$(MYSQL_DATABASE)
+            - name: MINIO_API_URL
+              value: {{ .Values.backend.env.minioApiUrl | quote }}
             - name: MYSQL_USER
               valueFrom:
                 secretKeyRef:
