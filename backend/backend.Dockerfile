@@ -1,20 +1,26 @@
-# Utiliser une image Python plus légère pour réduire la surface d'attaque
-FROM python:3.11-slim-bookworm
+FROM python:3.12-slim-trixie
 
-# Définir le répertoire de travail
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
 WORKDIR /app
 
-# Installer les dépendances Python
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
+
 RUN pip install --no-cache-dir --upgrade pip \
-	&& pip install --no-cache-dir --upgrade "setuptools>=80.9.0" "wheel>=0.46.2" \
-	&& pip install --no-cache-dir -r requirements.txt
+    && pip install --no-cache-dir -r requirements.txt \
+    && find /usr/local/lib -path '*/pip/_vendor/bom.cdx.json' -delete
 
-# Copier le code applicatif dans l'image
-COPY code /app/code
+# COPY code/ /app/
 
-# Exposer le port sur lequel l'application écoute
+RUN useradd --system --no-create-home --shell /usr/sbin/nologin appuser
+USER appuser
+
 EXPOSE 5000
 
-# Définir la commande par défaut pour exécuter l'application
-CMD ["uvicorn", "main:app", "--port", "5000", "--host", "0.0.0.0", "--app-dir", "/app/code"]
+CMD ["uvicorn", "main:app", "--port", "5000", "--host", "0.0.0.0"]

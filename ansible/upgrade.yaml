@@ -1,24 +1,24 @@
 ---
 - hosts: all
-  gather_facts: True
-  become: True
+  gather_facts: true
+  become: true
 
   tasks:
-  - name: Perform a dist-upgrade.
-    ansible.builtin.apt:
-      upgrade: dist
-      update_cache: yes
+    - name: Perform a dist-upgrade.
+      ansible.builtin.apt:
+        upgrade: dist
+        update_cache: true
 
-  - name: Check if a reboot is required.
-    ansible.builtin.stat:
-      path: /var/run/reboot-required
-      get_checksum: no
-    register: reboot_required_file
+    - name: Check if a reboot is required.
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+        get_checksum: false
+      register: reboot_required_file
 
-  - name: Reboot the server (if required).
-    ansible.builtin.reboot:
-    when: reboot_required_file.stat.exists == true
+    - name: Reboot the server (if required).
+      ansible.builtin.reboot:
+      when: reboot_required_file.stat.exists == true
 
-  - name: Remove dependencies that are no longer required.
-    ansible.builtin.apt:
-      autoremove: yes
+    - name: Remove dependencies that are no longer required.
+      ansible.builtin.apt:
+        autoremove: true

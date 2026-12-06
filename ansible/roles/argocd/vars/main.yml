@@ -5,4 +5,3 @@ argocd_version: "7.x"
 argocd_namespace: "argocd"
 argocd_git_repo_url: "https://github.com/Malaudos35/WineNot.git"
 argocd_install_timeout: 300
-

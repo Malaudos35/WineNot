@@ -30,7 +30,8 @@
     kubectl delete namespace argocd --ignore-not-found=true 2>/dev/null || true
 
     # Delete orphaned cluster-scoped RBAC resources created by the chart
-    for resource in $(kubectl get clusterrole,clusterrolebinding -o name 2>/dev/null | grep '^\(clusterrole\|clusterrolebinding\)\.rbac\.authorization\.k8s\.io/argocd' || true); do
+    for resource in $(kubectl get clusterrole,clusterrolebinding -o name 2>/dev/null | \
+      grep '^\(clusterrole\|clusterrolebinding\)\.rbac\.authorization\.k8s\.io/argocd' || true); do
       kubectl delete "$resource" --ignore-not-found=true 2>/dev/null || true
     done
 
@@ -225,5 +226,3 @@
     msg: >-
       WineNot-dev ArgoCD Application deployed: {{ (winenot_dev_app.resources | default([]) | first).status.operationState.phase
       if (winenot_dev_app.resources | default([]) | length) > 0 else 'status unavailable yet' }}
-
-

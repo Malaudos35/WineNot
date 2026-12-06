@@ -1,9 +1,9 @@
 ---
 - hosts: all
-  gather_facts: True
-  become: True
+  gather_facts: true
+  become: true
 
   tasks:
-  - name: Reboot a slow machine that might have lots of updates to apply
-    ansible.builtin.reboot:
-      reboot_timeout: 360
+    - name: Reboot a slow machine that might have lots of updates to apply
+      ansible.builtin.reboot:
+        reboot_timeout: 360

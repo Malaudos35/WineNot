@@ -8,4 +8,3 @@ argocd_ingress_enabled: true
 argocd_ingress_class: "traefik"
 argocd_ingress_tls_secret: "argocd-server-tls"
 argocd_server_replicas: 1
-

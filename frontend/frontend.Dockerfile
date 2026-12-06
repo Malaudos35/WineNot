@@ -7,7 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Mettre à jour les paquets système pour corriger vulnérabilités connues,
 # puis nettoyer le cache apt pour réduire la taille de l'image.
 RUN apt-get update \
-	&& apt-get upgrade -y \
+	&& apt-get dist-upgrade -y \
 	&& apt-get clean \
 	&& rm -rf /var/lib/apt/lists/*
 
